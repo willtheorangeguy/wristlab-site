@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="img/favicon.ico">
+        <title>Device compatibility - 2FAuth for Garmin</title>
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/fontawesome.min.css" rel="stylesheet">
+        <link href="css/brands.min.css" rel="stylesheet">
+        <link href="css/solid.min.css" rel="stylesheet">
+        <link href="css/v4-font-face.min.css" rel="stylesheet">
+        <link href="css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">2FAuth for Garmin</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="index.html" class="nav-link">2FAuth for Garmin</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="API.html" class="nav-link">2FAuth API contract</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ARCHITECTURE.html" class="nav-link">Architecture</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="COMPATIBILITY.html" class="nav-link active" aria-current="page">Device compatibility</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="CONTRIBUTING.html" class="nav-link">Contributing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="DEVELOPMENT.html" class="nav-link">Development</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="FEASIBILITY.html" class="nav-link">Feasibility</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="IMPLEMENTATION_PLAN.html" class="nav-link">Implementation plan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="PRIVACY.html" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="RELEASE.html" class="nav-link">Release and Connect IQ Store readiness</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="SECURITY.html" class="nav-link">Security and threat model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="SETUP.html" class="nav-link">Setup</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="ARCHITECTURE.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="CONTRIBUTING.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#device-compatibility" class="nav-link">Device compatibility</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#physical-forerunner-170-checklist" class="nav-link">Physical Forerunner 170 checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="device-compatibility">Device compatibility</h1>
+<p>Only the <strong>Forerunner 170</strong> (<code>fr170</code>) is in the manifest. The simulator profile was SDK 9.2.0 and reported firmware API 6.0.3. A physical Forerunner 170 successfully opened the sideloaded app and reached a private HTTPS 2FAuth instance through Garmin Connect on an iPhone after Local Network access was enabled. The LAN check sent no credentials.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>Local SDK profile</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forerunner 170 Music</td>
+<td><code>fr170m</code>, API 6.0.3, 390 px round</td>
+<td>Matching layout class. Needs a target build and test.</td>
+</tr>
+<tr>
+<td>Forerunner 570 42 mm</td>
+<td><code>fr57042mm</code>, API 6.0.3, 390 px round</td>
+<td>Candidate.</td>
+</tr>
+<tr>
+<td>fēnix 8 47 mm</td>
+<td><code>fenix847mm</code>, API 6.0.3, 454 px round</td>
+<td>Candidate.</td>
+</tr>
+<tr>
+<td>Venu 4 41 mm and vívoactive 6</td>
+<td><code>venu441mm</code>, <code>vivoactive6</code>, API 6.0.3, 390 px round</td>
+<td>Candidates.</td>
+</tr>
+<tr>
+<td>Forerunner 165 and 265, epix Gen 2, Venu 3, vívoactive 5</td>
+<td>API 5.2 profiles</td>
+<td>Require a lower API floor and a separate feature and transport review.</td>
+</tr>
+<tr>
+<td>Instinct 3 AMOLED 45 mm</td>
+<td><code>instinct3amoled45mm</code>, installed profile API 6.0.2, 390 px round</td>
+<td>Below the current API floor. Solar variants need separate UI evaluation.</td>
+</tr>
+</tbody>
+</table>
+<p>Source for model profiles and screen classes. <a href="https://developer.garmin.com/connect-iq/compatible-devices">Garmin compatible devices</a> · <a href="https://developer.garmin.com/connect-iq/device-reference/">Garmin Device Reference</a></p>
+<h2 id="physical-forerunner-170-checklist">Physical Forerunner 170 checklist</h2>
+<ul>
+<li>[x] Sideload the PRG, disconnect USB and open it.</li>
+<li>[ ] Confirm START, BACK, UP, DOWN, long UP and touch on the physical watch.</li>
+<li>[ ] Try the native text-picker session setup with a synthetic token. Check paste/length limits before considering real PAT entry.</li>
+<li>[ ] Test sideload SET settings. Verify Store settings round trip separately with an expressly authorized beta.</li>
+<li>[x] Verify an unauthenticated 2FAuth API request over private LAN HTTPS from the Forerunner 170 paired to an iPhone. Enable Garmin Connect's Local Network permission when iOS blocks the request.</li>
+<li>[ ] Synchronize synthetic account seeds through the paired phone. Verify public and private routes and Tailscale as applicable. Repeat on Android and iOS before claiming both.</li>
+<li>[x] Measure cross-host HTTPS redirects on the physical Forerunner 170 paired with an iPhone. The sink received the synthetic Authorization header for 301, 302, 303, 307 and 308. This fails the release requirement. <a href="FEASIBILITY.html">Feasibility results</a></li>
+<li>[ ] Re-run redirect checks against any proposed safe transport, including cross-host and port changes, HTTPS to HTTP, and chained redirects.</li>
+<li>[ ] Check groups, duplicate usernames, favourites, leading zeroes, eight digits, a nonstandard period, and HOTP suppression. Compare a selected local code to an independent RFC 6238 implementation using the synthetic seed and current time.</li>
+<li>[ ] Unpair phone or take the server offline while a code is active. Check local code rotation, expiry hiding, back/lock cleanup, and Glance privacy. Reopen the app offline to verify the snapshot survives restart.</li>
+<li>[ ] Leave the app closed for a scheduled sync. Verify a change is visible on the next open, and repeat with Garmin Connect unavailable to confirm the prior snapshot remains usable.</li>
+<li>[ ] Check renderer behavior when the screen dims, on return from an interruption, and for a <code>large</code> account list.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = ".",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="js/base.js"></script>
+        <script src="search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

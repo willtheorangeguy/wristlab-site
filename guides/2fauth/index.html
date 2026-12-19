@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="None">
+        
+        
+        <link rel="shortcut icon" href="img/favicon.ico">
+        <title>2FAuth for Garmin</title>
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/fontawesome.min.css" rel="stylesheet">
+        <link href="css/brands.min.css" rel="stylesheet">
+        <link href="css/solid.min.css" rel="stylesheet">
+        <link href="css/v4-font-face.min.css" rel="stylesheet">
+        <link href="css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body class="homepage">
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">2FAuth for Garmin</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="index.html" class="nav-link active" aria-current="page">2FAuth for Garmin</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="API.html" class="nav-link">2FAuth API contract</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="ARCHITECTURE.html" class="nav-link">Architecture</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="COMPATIBILITY.html" class="nav-link">Device compatibility</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="CONTRIBUTING.html" class="nav-link">Contributing</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="DEVELOPMENT.html" class="nav-link">Development</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="FEASIBILITY.html" class="nav-link">Feasibility</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="IMPLEMENTATION_PLAN.html" class="nav-link">Implementation plan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="PRIVACY.html" class="nav-link">Privacy policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="RELEASE.html" class="nav-link">Release and Connect IQ Store readiness</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="SECURITY.html" class="nav-link">Security and threat model</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="SETUP.html" class="nav-link">Setup</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" class="nav-link disabled">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="API.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#2fauth-for-garmin" class="nav-link">2FAuth for Garmin</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#download" class="nav-link">Download</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#read-before-installing" class="nav-link">Read before installing</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#install-and-configure-v020" class="nav-link">Install and configure v0.2.0</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#use-the-watch-app" class="nav-link">Use the watch app</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#build-and-test-from-source" class="nav-link">Build and test from source</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#contribute-and-release" class="nav-link">Contribute and release</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="2fauth-for-garmin">2FAuth for Garmin</h1>
+<p>An unofficial, MIT-licensed Connect IQ app that syncs accounts from your self-hosted 2FAuth instance and generates TOTP codes offline on a Garmin watch. The current build targets the <strong>Forerunner 170 (fr170)</strong>. The project is independent of Garmin and the 2FAuth maintainers.</p>
+<table>
+<thead>
+<tr>
+<th>Accounts</th>
+<th>Selected code</th>
+<th>At expiry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Forerunner 170 simulator with synthetic accounts" src="screenshots/accounts.png" /></td>
+<td><img alt="An eight-digit code generated while the fixture is offline" src="screenshots/offline.png" /></td>
+<td><img alt="An expired code hidden by the simulator" src="screenshots/expired.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="download">Download</h2>
+<ul>
+<li><a href="https://github.com/willtheorangeguy/garmin-2fauth/releases/tag/v0.2.0">v0.2.0, latest</a> syncs TOTP seeds, generates codes on the watch and attempts a daily sync. Get <code>TwoFAuth.prg</code> and, for PC setup, <code>TwoFAuth-Windows-Setup.zip</code>.</li>
+<li><a href="https://github.com/willtheorangeguy/garmin-2fauth/releases/tag/v0.1.0">v0.1.0</a> is the historical simulator and transport preview. It uses synthetic credentials only and retrieves codes from the fixture when you open an account.</li>
+<li>The optional <code>.iq</code> asset is the development-signed <strong>Store package</strong>. Use the <code>.prg</code> for USB installation. These GitHub releases are developer previews. There is no Connect IQ Store listing.</li>
+</ul>
+<h2 id="read-before-installing">Read before installing</h2>
+<ul>
+<li><strong>Your watch stores copies of your TOTP seeds.</strong> Anyone who extracts a seed can generate future codes. If a seed may be exposed, replace it at the service that issued it. Revoking the 2FAuth token prevents future syncs and does not invalidate copied seeds. Garmin application storage provides no hardware-backed encryption guarantee documented for this app. The privacy lock hides the active screen.</li>
+<li><strong>Garmin Connect can forward your bearer token on redirects.</strong> On the iPhone tested, it forwarded the Authorization header to a different HTTPS hostname for HTTP 301, 302, 303, 307 and 308. The app has no documented redirect control. Every sync carries the token. Use the canonical HTTPS URL of a 2FAuth instance you control. <a href="FEASIBILITY.html">Physical test results</a></li>
+<li><strong>Compatibility.</strong> Offline generation supports ordinary six- and eight-digit TOTP with SHA-1 or SHA-256. SHA-512, HOTP, Steam and shared accounts whose seeds 2FAuth withholds are unavailable offline. The preview caps snapshots at 100 account records, subject to lower transport and storage limits. The complete offline path was verified in the simulator. Sideload launch and unauthenticated LAN access were checked on a physical Forerunner 170. Real-token setup and scheduled sync on the physical watch still need verification.</li>
+</ul>
+<h2 id="install-and-configure-v020">Install and configure v0.2.0</h2>
+<h3 id="1-get-your-2fauth-credentials">1. Get your 2FAuth credentials</h3>
+<ol>
+<li>Open your 2FAuth instance and go to <strong>Settings → OAuth → Generate a new token</strong>. Copy the token when shown and choose an expiry if offered. Keep the token private. <a href="https://docs.2fauth.app/security/authentication/pat/">2FAuth access token instructions</a></li>
+<li>Use the HTTPS installation address, such as <code>https://auth.example.net</code>, <code>https://auth.example.net:8443</code>, or <code>https://services.example.net/2fauth</code>. The app adds <code>/api/v1</code> and preserves the installation path. Use a trusted certificate that matches the hostname.</li>
+<li>Pair the watch in <strong>Garmin Connect</strong>. For a LAN server, verify its address opens on the phone over home Wi-Fi. On iPhone, enable <strong>Settings → Privacy &amp; Security → Local Network → Garmin Connect</strong> if listed. This resolved error <code>-300</code> in the physical LAN test. Tailscale is optional and its relay path has not been verified. <a href="https://support.apple.com/en-ie/102229">Apple’s Local Network guide</a></li>
+</ol>
+<p>An existing HTTPS reverse proxy can serve 2FAuth as usual. Keep the API on the configured origin, preserve its Authorization header through the proxy, and disable caching of authenticated responses. The watch app connects through Garmin Connect and requires no custom companion app or production middleware.</p>
+<h3 id="2-sideload-the-app">2. Sideload the app</h3>
+<ol>
+<li>Connect the Forerunner 170 by USB and open its internal storage in your file manager.</li>
+<li>Copy the release's <code>TwoFAuth.prg</code> into <code>GARMIN/APPS</code>. Keep the filename <code>TwoFAuth.prg</code>.</li>
+<li>Disconnect USB and launch <strong>2FAuth for Garmin</strong> once. This creates the default settings for the sideload.</li>
+</ol>
+<h3 id="3-enter-the-url-and-token-on-windows">3. Enter the URL and token on Windows</h3>
+<ol>
+<li>Extract the release's <code>TwoFAuth-Windows-Setup.zip</code>. Keep its three files together. The helper uses the installed Garmin Connect IQ SDK and Java. The setup archive contains no credentials.</li>
+<li>Double-click <strong>Configure TwoFAuth.cmd</strong>. Enter the HTTPS URL, an optional instance name, and the token at the hidden prompt. The helper creates <code>TwoFAuth.SET</code> next to the launcher.</li>
+<li>Reconnect the watch by USB. Copy <strong>only</strong> <code>TwoFAuth.SET</code> to <code>GARMIN/APPS/SETTINGS</code>. Its basename must match the existing PRG. Copying the PRG again can reset the settings.</li>
+<li>Disconnect USB, open the app with Garmin Connect available on your phone, and let the first sync finish. Delete the PC copy of <code>TwoFAuth.SET</code> after transfer. It contains the token and build-default preferences.</li>
+</ol>
+<p>The SET file workflow loaded successfully in the simulator. If the settings are still blank on the watch, verify the folder and matching filename and try reopening the app after disconnecting USB. On-watch entry is available under <strong>hold UP → Enter URL and token</strong> if the device supports the native text picker. For a future Store or beta installation, use <strong>Connect IQ → My Device → 2FAuth for Garmin → Settings</strong>. USB sideloads do not expose that Store settings screen. <a href="https://forums.garmin.com/developer/connect-iq/f/discussion/5382/user-settings-on-development-app-on-actual-device/36200">Garmin sideload settings instructions</a></p>
+<h2 id="use-the-watch-app">Use the watch app</h2>
+<ul>
+<li>Press <strong>UP</strong> or <strong>DOWN</strong> to browse and <strong>START</strong> to view a code. Press <strong>BACK</strong> to return. Touch browsing is available on compatible screens.</li>
+<li>Hold <strong>UP</strong> for groups, favourites, sorting and refresh options. Use <strong>Refresh accounts</strong> for an immediate sync and <strong>Lock app</strong> to close the active view.</li>
+<li>The first sync needs a working phone connection. Account seeds remain available after a failed refresh, and viewing a code uses only the watch clock. A scheduled refresh attempts to run about once a day when the watch and phone allow it.</li>
+<li>Use <strong>Remove account seeds</strong> to delete the saved snapshot and its configuration from the app. Revoke an unused or exposed PAT in 2FAuth. Rotate a service's seed separately if it may have been copied.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garmin error <code>-300</code> or timeout</td>
+<td>Open Garmin Connect on the paired phone, check the same HTTPS address from the phone, and grant Local Network access on iPhone for LAN servers.</td>
+</tr>
+<tr>
+<td>HTTP 401 or 403 during sync</td>
+<td>Verify the PAT and its expiry. A request without a PAT can legitimately return 401.</td>
+</tr>
+<tr>
+<td>Sync returns an unsupported response</td>
+<td>Check that <code>/api/v1</code> is served by 2FAuth and that any proxy does not send an SSO login page.</td>
+</tr>
+<tr>
+<td>Code is unavailable</td>
+<td>Check the OTP type and algorithm, and whether the token owner can access the account's seed.</td>
+</tr>
+<tr>
+<td>A code is rejected</td>
+<td>Verify the watch clock is accurate and the account seed is current.</td>
+</tr>
+<tr>
+<td>A large snapshot fails</td>
+<td>Up to 100 records are supported in this preview. Garmin request, background memory and storage limits can be lower.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build-and-test-from-source">Build and test from source</h2>
+<p>Install the <a href="https://developer.garmin.com/connect-iq/sdk/">official Garmin Connect IQ SDK</a>, add the <strong>fr170</strong> profile in SDK Manager, and install Java and Python 3.10 or later. Windows was used for the release builds. The build script also recognizes the usual Linux and macOS SDK locations. Set <code>CONNECTIQ_SDK</code> explicitly if required.</p>
+<p>Generate a developer key with <strong>Monkey C: Generate Developer Key</strong> in the VS Code extension. Alternatively, make an ignored <code>.local</code> directory and generate a PKCS#8 DER key with OpenSSL:</p>
+<pre><code class="language-sh">openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out .local/developer-key.pem
+openssl pkcs8 -topk8 -nocrypt -in .local/developer-key.pem -outform DER -out .local/developer-key.der
+</code></pre>
+<p>Keep the key outside version control. Use the same key to sign builds that update one another. The script accepts <code>--key</code>, <code>CONNECTIQ_KEY</code>, or <code>.local/developer-key.der</code>.</p>
+<pre><code class="language-text">python scripts/ciq.py doctor
+python scripts/ciq.py sideload
+python scripts/ciq.py package
+python scripts/ciq.py size
+python scripts/ciq.py simulator
+python scripts/ciq.py test
+python -m unittest discover -s tests -p &quot;test_*.py&quot;
+docker compose config --quiet
+</code></pre>
+<p>The outputs are <code>build/TwoFAuth.prg</code>, <code>build/TwoFAuth-preview.iq</code>, and <code>build/TwoFAuth-settings.json</code>. To use the desktop helper with a source build, place the settings JSON next to the two files in <a href="https://github.com/willtheorangeguy/garmin-2fauth/tree/main/scripts/sideload-settings">scripts/sideload-settings</a>.</p>
+<h3 id="synthetic-fixture">Synthetic fixture</h3>
+<ol>
+<li>On Windows, run <code>./scripts/devcert.ps1</code>. On Linux or macOS, create <code>.local</code> and run:
+   <code>sh
+   openssl req -x509 -newkey rsa:2048 -nodes -days 3 -subj '/CN=2FAuth Development Fixture' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' -keyout .local/mock-key.pem -out .local/mock-cert.pem</code></li>
+<li>Start <code>python mock/server.py</code> or <code>docker compose up</code>. The fixture listens at <code>https://127.0.0.1:9443</code> and uses the public development token <code>synthetic-fixture-only</code>.</li>
+<li>Open the simulator. Disable <strong>Settings → Use Device HTTPS Requirements</strong> for this local self-signed fixture, run <code>python scripts/ciq.py fixture</code>, then restore the simulator's HTTPS setting when finished. Add <code>--scenario slow</code>, <code>--scenario rate</code>, or <code>--scenario large</code> to exercise those cases.</li>
+<li>Stop the fixture after a successful sync to verify offline generation. Capture synthetic screens via <strong>File → Save Screen Capture</strong> and use <strong>File → View Memory</strong> to inspect runtime memory. To build a synthetic fixture for a paired watch, run <code>python scripts/ciq.py fixture-sideload --fixture-url https://fixture.example.net</code> with a trusted HTTPS test host. <a href="DEVELOPMENT.html#paired-iphone-fixture-test">Physical relay test steps</a></li>
+</ol>
+<h2 id="contribute-and-release">Contribute and release</h2>
+<p>Use synthetic data for screenshots, logs and bug reports. Run the Python fixture tests and Monkey C tests before submitting changes. Never include real settings, credentials or signing keys in commits or release assets. The hosted GitHub Actions job tests the Python fixture and Compose configuration. An optional <code>garmin-ciq</code> self-hosted runner builds the watch binaries when <code>CONNECTIQ_RUNNER_ENABLED</code> is set to <code>true</code>.</p>
+<p>For a GitHub release, build the PRG and IQ from the tagged source, use the existing developer key, and include the Windows helper with the matching default settings descriptor and checksums. See <a href="RELEASE.html">release and Store readiness</a> before uploading anything to the Connect IQ Store.</p>
+<p><a href="ARCHITECTURE.html">Architecture</a> · <a href="API.html">API contract</a> · <a href="COMPATIBILITY.html">Physical checklist</a> · <a href="SECURITY.html">Threat model</a> · <a href="PRIVACY.html">Privacy policy</a> · <a href="CONTRIBUTING.html">Contributing</a></p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = ".",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="js/base.js"></script>
+        <script src="search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-19 15:26:28.520310+00:00
+-->
