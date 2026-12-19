@@ -17,7 +17,7 @@ github='https://github.com/willtheorangeguy/'
 def page(path,title,body,p=''):
     path.mkdir(exist_ok=True)
     (path/'index.html').write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · WristLab</title><link rel="stylesheet" href="{p}style.css">
+<script src="{p}theme.js"></script><link rel="stylesheet" href="{p}theme.css"><title>{title} · WristLab</title><link rel="stylesheet" href="{p}style.css">
 <header><a class="brand" href="{p}index.html"><i></i>WristLab</a><nav><a href="{p}index.html#apps">Apps</a><a href="{p}index.html#tools">Tools</a><a href="{github}">GitHub ↗</a></nav></header>
 <main>{body}</main><footer>Independent Connect IQ projects by <a href="{github}">willtheorangeguy ↗</a></footer>
 <script src="{p}scroll.js"></script></html>""",encoding='utf8')
@@ -70,4 +70,11 @@ for key in ('2fauth','vaultwarden'):
             file.write_text(file.read_text(encoding='utf8').replace('#known-security-issues','#read-before-installing').replace('../scripts/sideload-settings','scripts/sideload-settings').replace('](scripts/sideload-settings',f']({github}garmin-{key}/tree/main/scripts/sideload-settings').replace('../README.md','index.md').replace('](docs/',']('),encoding='utf8')
         (dest/'mkdocs.yml').write_text(f'site_name: {apps[-2 if key=="2fauth" else -1][1]} for Garmin\nuse_directory_urls: false\n')
     subprocess.run(['mkdocs','build','-d',str(root/'guides'/key)],cwd=dest,check=True)
+
+
+    for html in (root/'guides'/key).glob('*.html'):
+        markup = html.read_text(encoding='utf8')
+        markup = markup.replace('<head>', '<head><script src="../../theme.js"></script><link rel="stylesheet" href="../../theme.css">')
+        markup = markup.replace('id="2fauth-for-garmin"', 'id="garmin-2fauth"').replace('#2fauth-for-garmin', '#garmin-2fauth')
+        html.write_text(markup, encoding='utf8')
 
