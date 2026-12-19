@@ -1,3 +1,4 @@
+from features import features
 from pathlib import Path
 import subprocess, shutil
 root=Path(__file__).resolve().parent
@@ -41,10 +42,17 @@ for key,name,category,summary,h1,t1,s1,h2,t2,s2 in apps:
     cards+=f'<a class="card" href="{key}/index.html"><div>{watch(key,screens=[first])}</div><small>{category}</small><h3>{name} <span>↗</span></h3></a>'
     actions=f'<div class="actions"><a class="button" href="{github}{repo}/releases">Download ↓</a><a href="{docs}">Docs ↗</a></div>'
     caption='2FAuth simulator' if key=='2fauth' else 'Illustrative preview' if extra else 'Simulator overview · Illustrated details'
-    page(root/key,title,f"""<article><aside>{watch(key,'../',[first,s1,s2])}<small>{caption}</small></aside>
-    <div class="steps"><section><small>{category}</small><h1>{title}</h1><p>{summary}</p>{actions}</section>
-    <section><small>02 / 03</small><h2>{h1}</h2><p>{t1}</p></section>
-    <section><small>03 / 03</small><h2>{h2}</h2><p>{t2}</p>{actions}</section></div></article>
+    details = [(h1,t1,s1), (h2,t2,s2), *features[key]]
+    total = len(details) + 1
+    screens = [first, *(screen for _, _, screen in details)]
+    if key == '2fauth':
+        caption = 'Simulator captures · Illustrated menu'
+    sections = [f'<section><small>{category} · 01 / {total:02}</small><h1>{title}</h1><p>{summary}</p>{actions}</section>']
+    for number, (heading, copy, _) in enumerate(details, 2):
+        links = actions if number == total else ''
+        sections.append(f'<section><small>{number:02} / {total:02}</small><h2>{heading}</h2><p>{copy}</p>{links}</section>')
+    page(root/key,title,f"""<article><aside>{watch(key,'../',screens)}<small>{caption}</small></aside>
+    <div class="steps">{''.join(sections)}</div></article>
     <a class="back" href="../index.html#apps">← All apps</a>""",'../')
 page(root,'Garmin apps',f"""<div class="hero"><div><small>Garmin Connect IQ</small><h1>Your homelab,<br>on your <em>wrist.</em></h1><p>Ten independent Garmin apps for checking your servers, smart home and more.</p><a class="button" href="#apps">Explore apps ↓</a></div>
 <div class="showcase">{watch('proxmox')}</div></div>
